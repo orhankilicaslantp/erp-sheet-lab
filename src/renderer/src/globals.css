@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /*
+     * Ucuz endüstriyel dokunmatik ekran için renk sistemi:
+     * - Saf siyah/gri zemin (lacivert yok — ucuz LCD'de gri görünür)
+     * - Saf beyaz yazı — maksimum kontrast
+     * - DOLU status renkleri (şeffaflık KULLANILMADI)
+     * - Net kart sınırları — arka plandan açıkça ayrışan kart rengi
+     */
+
+    /* Zemin: near-black, lacivert/mavi tonu YOK */
+    --background: 0 0% 5%;
+
+    /* Metin: saf beyaza yakın */
+    --foreground: 0 0% 98%;
+
+    /* Kart: arka plandan belirgin şekilde farklı */
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 98%;
+
+    /* Popover */
+    --popover: 0 0% 12%;
+    --popover-foreground: 0 0% 98%;
+
+    /* Primary: parlak mavi */
+    --primary: 213 94% 58%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary */
+    --secondary: 0 0% 17%;
+    --secondary-foreground: 0 0% 98%;
+
+    /* Muted: yeterince görünür gri */
+    --muted: 0 0% 14%;
+    --muted-foreground: 0 0% 60%;
+
+    /* Accent */
+    --accent: 0 0% 17%;
+    --accent-foreground: 0 0% 98%;
+
+    /* Destructive: dolu kırmızı */
+    --destructive: 0 84% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Border: görünür, ince değil */
+    --border: 0 0% 22%;
+    --input: 0 0% 22%;
+    --ring: 213 94% 58%;
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    touch-action: manipulation;
+  }
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  input, textarea {
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  input[type='number']::-webkit-outer-spin-button,
+  input[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
+
+.scale-num {
+  font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: hsl(var(--muted)); }
+::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: hsl(var(--muted-foreground)); }
